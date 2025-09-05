@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERSONAL PAGE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أنماط عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #085866 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* الهيدر */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(120deg, #085866, #000000);
+            color: rgba(255, 255, 255, 0.432);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        header h1:hover {
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* الصورة الشخصية */
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 5px solid rgb(0, 0, 0);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* المحتوى الرئيسي */
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .about, .hobbies {
+            flex: 1;
+            min-width: 300px;
+            background: rgb(0, 0, 0);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about h2, .hobbies h2, .achievements h2 {
+            color: #085866;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #085866;
+        }
+        
+        .about p {
+            color: #ffffff;
+        }
+        /* قائمة الهوايات */
+        .hobbies ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .hobbies li {
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            border-radius: 5px;
+            border-right: 4px solid #085866;
+            transition: transform 0.3s ease;
+        }
+        
+        .hobbies li:hover {
+            transform: translateX(5px);
+            background: #e8f4f8;
+        }
+        
+        /* قسم الإنجازات */
+        .achievements {
+            width: 100%;
+            padding: 30px;
+            background: rgb(0, 0, 0);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20%;  /* تم التعديل هنا */
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #085866;
+            text-align: center;
+        }
+        
+        .timeline-item {
+            width: 70%;
+            padding: 20px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 40px;
+            text-align: center;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 0%;
+            padding-left: 40px;
+        }
+        
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center; /* تم التعديل هنا */
+        }
+        
+        .timeline-content h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #085866;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #085866 0%, #000000 100%);
+            color: rgba(255, 255, 255, 0.445);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #ffffff50;
+            text-decoration: underline;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+                padding-left: 50px;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 10px;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline-content {
+                text-align: right; /* تأكيد المحاذاة للجوال */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KHOSHOO ELSAYED</h1>
+            <div class="profile-pic">
+                <img src="d:\3bdo\khokha\PERSONALPAGE\photo.jpeg" alt="صورة شخصية">
+            </div>
+        </header>
+        
+        
+        <div class="content">
+            <section class="about">
+                <h2>About Me</h2>
+                <p>اهلا انا خشوع مصممة صفحات ويب اسعى لتعلم تقنيات جديدة في مجال تصميم وتطوير صفحات الويب وبناء صفحات ويب مبتكرة اتمنى تعجبكم صفحتي.</p>
+            </section>
+            
+            <section class="hobbies">
+                <h2>الهوايات</h2>
+                <ul>
+                    <li><i class="fas fa-code"></i> برمجة وتطوير الويب</li>
+                    <li><i class="fas fa-book"></i> القراءة والاطلاع</li>
+                    <li><i class="fas fa-music"></i> الاستماع إلى الموسيقى</li>
+                </ul>
+            </section>
+        </div>
+        
+        <section class="achievements">
+            <h2>الإنجازات <span class="corrected-title"></span></h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>اتخرجت من كلية تكنولوجيا</h3>
+                        <p>بونيو 2023</p>
+                        <p>خريجة بامتياز</p>
+                        <div class="corrected">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                       <h3>أكملت دورة HTML & CSS</h3>
+                        <p>فبراير 2024</p>
+                        <p>أكملت دورة متقدمة في HTML وCSS وحصلت على شهادة بإتقان الأساسيات والتقنيات المتقدمة.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                         <h3>بناء أول موقع ويب</h3>
+                        <p>يناير 2024</p>
+                        <p>كان يحتوي على HTML و CSS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Contact me: <a href="mailto:developer@example.com">khoshooelsayed@gmail.com</a></p>
+            <p>© 2025 Portfolio. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
